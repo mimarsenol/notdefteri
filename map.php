@@ -40,6 +40,9 @@
 fetch('data.php')
   .then(res => res.json())
   .then(data => {
+    const cityData = data.cities || [];
+    const alertData = data.alerts || [];
+
     Highcharts.mapChart('container', {
       chart: {
         map: 'countries/tr/tr-all'
@@ -55,28 +58,46 @@ fetch('data.php')
           [1, '#006064']
         ]
       },
-      series: [{
-        data: data,
-        keys: ['name', 'value'],
-        joinBy: 'name',
-        name: 'Not Sayısı',
-        states: {
-          hover: {
-            color: '#FFD54F'
+      series: [
+        {
+          data: cityData,
+          keys: ['name', 'value'],
+          joinBy: 'name',
+          name: 'Not Sayısı',
+          states: {
+            hover: {
+              color: '#FFD54F'
+            }
+          },
+          dataLabels: {
+            enabled: true,
+            format: '{point.name}<br><b>{point.value}</b>',
+            style: {
+              fontSize: '11px',
+              fontWeight: 'bold'
+            }
+          },
+          tooltip: {
+            pointFormat: '{point.name}<br>Not sayısı: <b>{point.value}</b>'
           }
         },
-        dataLabels: {
-          enabled: true,
-          format: '{point.name}<br><b>{point.value}</b>',
-          style: {
-            fontSize: '11px',
-            fontWeight: 'bold'
+        {
+          type: 'mappoint',
+          name: 'Yeni Bildirim',
+          color: 'red',
+          data: alertData.map(city => ({
+            name: city.name,
+            marker: {
+              text: 'url(../alarm.png)',
+              width: 24,
+              height: 24
+            }
+          })),
+          tooltip: {
+            pointFormat: '🔔 {point.name}: <b>Son 1 saatte yeni not girildi</b>'
           }
-        },
-        tooltip: {
-          pointFormat: '{point.name}<br>Not sayısı: <b>{point.value}</b>'
         }
-      }]
+      ]
     });
   });
 </script>
