@@ -34,6 +34,11 @@
     <!-- Not Ekleme Formu -->
     <form action="save.php" method="post" class="mb-5">
         <div class="mb-3">
+            <label for="username" class="form-label">Adınız (veya rumuz):</label>
+            <input type="text" name="username" id="username" class="form-control" required maxlength="30">
+        </div>
+
+        <div class="mb-3">
             <label for="city" class="form-label">Şehir Seç:</label>
             <select class="form-select" name="city" id="city" required>
                 <option value="">Şehir seçiniz</option>
@@ -45,9 +50,11 @@
                 ?>
             </select>
         </div>
+
         <div class="mb-3">
             <textarea name="note" rows="4" class="form-control" placeholder="Ne gözlemledin, ne düşünüyorsun?" required></textarea>
         </div>
+
         <div class="text-end">
             <button type="submit" class="btn btn-danger">Kaydet</button>
         </div>
