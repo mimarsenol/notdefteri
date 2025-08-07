@@ -1,6 +1,11 @@
-🗓️ [2025-08-07 02:35:43] 📍İstanbul 👤 Ali
-Yağmur başladı
+🗓️ [2025-08-07 02:40:48] 📍Erzurum 👤 Kasım
+Olmaz oluyor
+[[image:img_6893f610ab97e.jpg]]
 
-🗓️ [2025-08-07 02:34:59] 📍Adana 👤 Selim
-Sıcak ama çok sıcak
+🗓️ [2025-08-07 02:38:00] 📍İstanbul 👤 Kemal
+Çok zor bunu düşünmek
+
+🗓️ [2025-08-07 02:37:24] 📍Adana 👤 Ali
+Yağmur
+[[image:img_6893f544cd470.png]]
 
