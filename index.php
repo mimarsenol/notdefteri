@@ -37,6 +37,7 @@
 
 <div class="container not-defteri">
     <h1 class="text-center mb-4">🇹🇷 Türkiye'de Neler Oluyor!</h1>
+<a href="map.php" class="btn btn-outline-primary mb-4">🗺️ Haritayı Gör</a>
 
     <!-- Not Ekleme Formu -->
     <form action="save.php" method="post" enctype="multipart/form-data" class="mb-5">
