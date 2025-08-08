@@ -7,7 +7,7 @@ function normalizeCity($city) {
     return strtr($city, $replacements);
 }
 
-// Şehir harita isimleri + koordinatları (tam liste)
+// Şehir harita isimleri + koordinatları
 $cityMap = [
     'adana'=>['name'=>'Adana','lat'=>37.0,'lon'=>35.3213],
     'adiyaman'=>['name'=>'Adıyaman','lat'=>37.7648,'lon'=>38.2786],
@@ -92,7 +92,7 @@ $cityMap = [
     'duzce'=>['name'=>'Düzce','lat'=>40.8438,'lon'=>31.1565]
 ];
 
-// 🔹 Tüm şehirlerin not sayısı
+// Not sayıları
 $stmt = $pdo->query("SELECT city, COUNT(*) as total FROM notes GROUP BY city");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -107,7 +107,7 @@ foreach ($rows as $row) {
     }
 }
 
-// 🔸 Son 1 saatte girilen şehirler (alarm)
+// Son 1 saatte hareketli şehirler
 $stmt2 = $pdo->prepare("SELECT DISTINCT city FROM notes WHERE created_at >= NOW() - INTERVAL 1 HOUR");
 $stmt2->execute();
 $recentCities = $stmt2->fetchAll(PDO::FETCH_COLUMN);
